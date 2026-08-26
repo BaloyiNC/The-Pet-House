@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Pet House – Happy, Healthy Pets | Pretoria</title>
+  <meta name="description" content="Pretoria's favourite pet stores. Premium pet food, accessories, toys and grooming across 5 convenient locations: Moreleta Park, Magalieskruin, Faerie Glen, Villieria and Waverley.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,700;1,9..144,900&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange:       #E85C20;
+      --orange-dark:  #C0440E;
+      --orange-light: #FF7848;
+      --orange-pale:  #FFF0E8;
+      --brown:        #2C1A0E;
+      --brown-mid:    #6B4030;
+      --brown-light:  #C4896A;
+      --white:        #FFFFFF;
+      --off-white:    #FEFCFA;
+      --cream:        #FFF6F0;
+      --green:        #3D7A52;
+      --text:         #1F1008;
+      --text-light:   #7A4E38;
+      --border:       rgba(232,92,32,0.15);
+      --ff-display:   'Fraunces', Georgia, serif;
+      --ff-body:      'Nunito', 'Segoe UI', sans-serif;
+      --nav-h:        72px;
+      --radius:       16px;
+      --radius-sm:    8px;
+      --shadow:       0 4px 24px rgba(44,26,14,.12);
+      --shadow-lg:    0 12px 48px rgba(44,26,14,.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-body);
+      color: var(--text);
+      background: var(--off-white);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      height: var(--nav-h);
+      background: var(--white);
+      border-bottom: 2px solid var(--orange-pale);
+      display: flex; align-items: center;
+      padding: 0 5vw; gap: 2rem;
+      box-shadow: 0 2px 16px rgba(44,26,14,.08);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; flex-shrink: 0;
+    }
+
+    .nav-logo img {
+      width: 48px; height: 48px;
+      border-radius: 10px; object-fit: cover;
+    }
+
+    .nav-logo-text { line-height: 1; }
+    .nav-logo-text .the {
+      display: block; font-size: 10px; font-weight: 800;
+      letter-spacing: .15em; color: var(--orange);
+      text-transform: uppercase;
+    }
+    .nav-logo-text .name {
+      display: block; font-family: var(--ff-display);
+      font-size: 22px; font-weight: 900; color: var(--brown);
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 1.5rem;
+      list-style: none; margin-left: auto;
+    }
+
+    .nav-links a {
+      text-decoration: none; font-size: 14px; font-weight: 700;
+      color: var(--brown-mid); letter-spacing: .02em;
+      transition: color .2s; position: relative; padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0;
+      width: 0; height: 2px; background: var(--orange);
+      border-radius: 2px; transition: width .25s;
+    }
+
+    .nav-links a:hover { color: var(--orange); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--orange) !important;
+      color: var(--white) !important;
+      padding: 10px 20px; border-radius: 50px;
+      font-weight: 800 !important; font-size: 13px !important;
+      transition: background .2s, transform .2s !important;
+    }
+    .phone-icon {
+  color: #000000;
+}
+    .nav-cta:hover { background: var(--orange-dark) !important; transform: translateY(-1px); }
+    .nav-cta::after { display: none !important; }
+
+    .hamburger {
+      display: none; background: none; border: none;
+      cursor: pointer; padding: 8px; margin-left: auto;
+      flex-direction: column; gap: 5px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--brown); border-radius: 2px;
+      transition: all .25s;
+    }
+
+    .mobile-menu {
+      display: none; position: fixed;
+      top: var(--nav-h); left: 0; right: 0;
+      background: var(--white); padding: 1.5rem 5vw;
+      border-bottom: 2px solid var(--orange-pale);
+      box-shadow: var(--shadow); z-index: 99;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block; padding: 12px 0;
+      text-decoration: none; font-weight: 700;
+      font-size: 15px; color: var(--brown);
+      border-bottom: 1px solid var(--orange-pale);
+    }
+    .mobile-menu a:last-child { border: none; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative; min-height: 88vh;
+      background: linear-gradient(135deg, var(--orange) 0%, #C0440E 50%, #8B2E06 100%);
+      display: flex; align-items: center;
+      overflow: hidden; padding: 80px 5vw 60px;
+    }
+
+    .hero-paws {
+      position: absolute; inset: 0;
+      opacity: .07; pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2; max-width: 640px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.15); color: var(--white);
+      font-size: 12px; font-weight: 800; letter-spacing: .12em;
+      text-transform: uppercase; padding: 8px 16px;
+      border-radius: 50px; margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-h1 {
+      font-family: var(--ff-display);
+      font-size: clamp(42px, 7vw, 84px);
+      font-weight: 900; color: var(--white);
+      line-height: 1.04; margin-bottom: 22px;
+      letter-spacing: -.02em;
+    }
+    .hero-h1 em { font-style: italic; color: #FFCFB0; }
+
+    .hero-sub {
+      font-size: clamp(15px, 1.8vw, 18px);
+      color: rgba(255,255,255,.88); line-height: 1.65;
+      max-width: 480px; margin-bottom: 40px;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+    .btn-primary {
+      background: var(--white); color: var(--orange-dark);
+      font-weight: 800; font-size: 15px;
+      padding: 14px 28px; border-radius: 50px;
+      text-decoration: none; transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(0,0,0,.2);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,.25); }
+
+    .btn-ghost {
+      color: var(--white); font-weight: 700; font-size: 15px;
+      padding: 13px 26px; border-radius: 50px;
+      border: 2px solid rgba(255,255,255,.5);
+      text-decoration: none; transition: all .2s;
+    }
+    .btn-ghost:hover { border-color: var(--white); background: rgba(255,255,255,.1); }
+
+    .hero-stats {
+      display: flex; gap: 32px;
+      margin-top: 48px; padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,.2);
+    }
+    .stat-num {
+      font-family: var(--ff-display); font-size: 32px;
+      font-weight: 900; color: var(--white); line-height: 1;
+    }
+    .stat-label {
+      font-size: 12px; font-weight: 700;
+      color: rgba(255,255,255,.7);
+      text-transform: uppercase; letter-spacing: .08em;
+    }
+
+    .hero-img {
+      position: absolute; right: 0; bottom: 0;
+      height: 100%; max-width: 45%;
+      object-fit: contain; object-position: bottom right;
+      opacity: .18; pointer-events: none;
+    }
+
+    /* ─── MARQUEE ─── */
+    .marquee-strip {
+      background: var(--brown);
+      padding: 14px 0; overflow: hidden; white-space: nowrap;
+    }
+    .marquee-inner {
+      display: inline-flex;
+      animation: marquee 32s linear infinite;
+    }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 0 28px; color: rgba(255,255,255,.8);
+      font-size: 13px; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase;
+    }
+    .marquee-dot {
+      width: 6px; height: 6px;
+      background: var(--orange); border-radius: 50%;
+    }
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTIONS ─── */
+    .section      { padding: 88px 5vw; }
+    .section-alt  { background: var(--cream); }
+    .section-dark { background: var(--brown); }
+
+    .section-tag {
+      display: inline-block; font-size: 11px; font-weight: 800;
+      letter-spacing: .15em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 10px;
+    }
+    .section-dark .section-tag { color: var(--orange-light); }
+
+    .section-title {
+      font-family: var(--ff-display);
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 900; color: var(--brown);
+      line-height: 1.08; letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+    .section-dark .section-title { color: var(--white); }
+
+    .section-sub {
+      font-size: 16px; color: var(--text-light);
+      line-height: 1.65; max-width: 540px; margin-bottom: 52px;
+    }
+    .section-dark .section-sub { color: rgba(255,255,255,.68); }
+
+    /* ─── SERVICES ─── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .service-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .service-icon {
+      width: 64px; height: 64px;
+      background: var(--cream); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px; font-size: 30px;
+    }
+    .service-name { font-weight: 800; font-size: 16px; color: var(--brown); margin-bottom: 8px; }
+    .service-desc { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+
+    /* ─── BRANDS ─── */
+    .brands-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+    }
+    .brand-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 10px; text-align: center;
+      transition: all .2s; min-height: 120px;
+    }
+    .brand-card:hover { border-color: var(--orange); box-shadow: var(--shadow); transform: translateY(-3px); }
+    .brand-emoji { font-size: 32px; }
+    .brand-name { font-family: var(--ff-display); font-size: 19px; font-weight: 900; color: var(--brown); }
+    .brand-tag { font-size: 11px; font-weight: 700; color: var(--orange); text-transform: uppercase; letter-spacing: .08em; }
+
+    .callout-banner {
+      margin-top: 40px;
+      background: linear-gradient(135deg, var(--orange), #8B2E06);
+      border-radius: var(--radius); padding: 36px 40px;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 20px;
+    }
+    .callout-banner .btn-white {
+      background: white; color: var(--orange-dark);
+      font-weight: 800; font-size: 14px;
+      padding: 12px 24px; border-radius: 50px;
+      text-decoration: none; white-space: nowrap;
+      flex-shrink: 0; transition: transform .2s;
+    }
+    .callout-banner .btn-white:hover { transform: translateY(-2px); }
+
+    /* ─── WHY US ─── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .why-card {
+      padding: 30px 28px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      transition: background .2s;
+    }
+    .why-card:hover { background: rgba(255,255,255,.11); }
+    .why-num {
+      font-family: var(--ff-display); font-size: 52px; font-weight: 900;
+      color: var(--orange-light); opacity: .45; line-height: 1; margin-bottom: 14px;
+    }
+    .why-title { font-size: 18px; font-weight: 800; color: var(--white); margin-bottom: 10px; }
+    .why-desc { font-size: 14px; color: rgba(255,255,255,.65); line-height: 1.65; }
+
+    /* ─── ADS STRIP ─── */
+    .ads-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+      margin-top: 0;
+    }
+    .ad-img {
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .ad-img:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .ad-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ─── STORES ─── */
+    .stores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .store-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden; transition: all .25s;
+    }
+    .store-card:hover { border-color: var(--orange); transform: translateY(-4px); box-shadow: var(--shadow); }
+
+    .store-header {
+      background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+      padding: 20px 24px;
+      display: flex; justify-content: space-between; align-items: flex-start;
+    }
+    .store-branch { font-size: 11px; font-weight: 800; color: rgba(255,255,255,.7); letter-spacing: .12em; text-transform: uppercase; }
+    .store-name { font-family: var(--ff-display); font-size: 23px; font-weight: 900; color: var(--white); line-height: 1.1; }
+    .store-pin { width: 34px; height: 34px; background: rgba(255,255,255,.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+
+    .store-body { padding: 20px 24px; }
+    .store-address { font-size: 14px; color: var(--text-light); line-height: 1.65; margin-bottom: 14px; }
+    .store-phone { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--orange); text-decoration: none; margin-bottom: 14px; transition: color .2s; }
+    .store-phone:hover { color: var(--orange-dark); }
+    .store-hours { font-size: 13px; font-weight: 700; color: var(--green); display: flex; align-items: center; gap: 6px; }
+
+    .store-dir {
+      display: block; text-align: center;
+      background: var(--orange-pale); color: var(--orange-dark);
+      font-weight: 800; font-size: 13px;
+      padding: 12px; text-decoration: none;
+      transition: all .2s; border-top: 1px solid var(--border);
+    }
+    .store-dir:hover { background: var(--orange); color: var(--white); }
+
+    /* ─── CONTACT ─── */
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: flex; gap: 16px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .form-field label { font-size: 11px; font-weight: 800; color: var(--text-light); letter-spacing: .08em; text-transform: uppercase; }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm); padding: 12px 14px;
+      font-family: var(--ff-body); font-size: 14px; color: var(--text);
+      outline: none; transition: border-color .2s; width: 100%;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus { border-color: var(--orange); }
+    .form-field textarea { min-height: 120px; resize: vertical; }
+
+    .btn-submit {
+      background: var(--orange); color: var(--white);
+      border: none; padding: 15px 28px;
+      border-radius: 50px; font-family: var(--ff-body);
+      font-size: 15px; font-weight: 800;
+      cursor: pointer; transition: all .2s; width: 100%;
+    }
+    .btn-submit:hover { background: var(--orange-dark); transform: translateY(-2px); }
+
+    .contact-info { display: flex; flex-direction: column; gap: 28px; }
+    .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+    .contact-icon {
+      width: 46px; height: 46px; background: var(--orange-pale);
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-size: 22px; flex-shrink: 0;
+    }
+    .contact-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--orange); margin-bottom: 5px; }
+    .contact-value { font-size: 15px; font-weight: 600; color: var(--brown); line-height: 1.6; }
+
+    .social-links { display: flex; gap: 12px; margin-top: 10px; }
+    .social-btn {
+      width: 44px; height: 44px;
+      background: var(--orange-pale); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; transition: all .2s;
+      border: 1.5px solid transparent;
+    }
+    .social-btn:hover { background: var(--orange); }
+    .social-btn:hover svg path { fill: white; }
+
+    /* ─── FOOTER ─── */
+    .footer { background: var(--brown); padding: 64px 5vw 32px; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; margin-bottom: 52px;
+    }
+
+    .footer-logo-text .the { font-size: 11px; font-weight: 800; letter-spacing: .15em; color: var(--orange-light); text-transform: uppercase; }
+    .footer-logo-text .name { font-family: var(--ff-display); font-size: 30px; font-weight: 900; color: var(--white); line-height: 1; }
+    .footer-brand p { font-size: 14px; color: rgba(255,255,255,.55); line-height: 1.75; margin-top: 14px; max-width: 280px; }
+
+    .footer-heading { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--orange-light); margin-bottom: 16px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { text-decoration: none; font-size: 14px; color: rgba(255,255,255,.6); font-weight: 600; transition: color .2s; }
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 24px;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,.35); }
+
+    /* ─── SCROLL FADE ─── */
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity .55s, transform .55s; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 960px) {
+      .contact-wrap { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero { min-height: 75vh; }
+      .hero-stats { gap: 20px; }
+      .form-row { flex-direction: column; }
+      .ads-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { justify-content: center; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { opacity: 1; transform: none; }
+      .marquee-inner { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAVIGATION ─── -->
+<nav class="nav">
+  <a href="#" class="nav-logo">
+    <img src="images/Logo.jpg" alt="The Pet House Logo">
+    <div class="nav-logo-text">
+      <span class="the">The</span>
+      <span class="name">Pet House</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#brands">Brands</a></li>
+    <li><a href="#stores">Our Stores</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:0679257770" class="nav-cta">
+      <i class="fa-solid fa-phone phone-icon"></i> Call Us
+  </a>
+  </li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#brands" onclick="toggleMenu()">Brands</a>
+  <a href="#stores" onclick="toggleMenu()">Our Stores</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="tel:0679257770">
+    <i class="fa-solid fa-phone phone-icon"></i> 067 925 7770
+  </a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <!-- Paw print watermarks -->
+  <svg class="hero-paws" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice">
+    <g fill="white">
+      <g transform="translate(80,90) rotate(-20)"><ellipse cx="0" cy="0" rx="20" ry="26"/><ellipse cx="-22" cy="-20" rx="10" ry="12"/><ellipse cx="-8" cy="-30" rx="10" ry="12"/><ellipse cx="8" cy="-30" rx="10" ry="12"/><ellipse cx="22" cy="-20" rx="10" ry="12"/></g>
+      <g transform="translate(260,200) rotate(15) scale(.7)"><ellipse cx="0" cy="0" rx="20" ry="26"/><ellipse cx="-22" cy="-20" rx="10" ry="12"/><ellipse cx="-8" cy="-30" rx="10" ry="12"/><ellipse cx="8" cy="-30" rx="10" ry="12"/><ellipse cx="22" cy="-20" rx="10" ry="12"/></g>
+      <g transform="translate(950,55) rotate(-10) scale(.8)"><ellipse cx="0" cy="0" rx="20" ry="26"/><ellipse cx="-22" cy="-20" rx="10" ry="12"/><ellipse cx="-8" cy="-30" rx="10" ry="12"/><ellipse cx="8" cy="-30" rx="10" ry="12"/><ellipse cx="22" cy="-20" rx="10" ry="12"/></g>
+      <g transform="translate(1150,220) rotate(25) scale(.6)"><ellipse cx="0" cy="0" rx="20" ry="26"/><ellipse cx="-22" cy="-20" rx="10" ry="12"/><ellipse cx="-8" cy="-30" rx="10" ry="12"/><ellipse cx="8" cy="-30" rx="10" ry="12"/><ellipse cx="22" cy="-20" rx="10" ry="12"/></g>
+      <g transform="translate(600,520) rotate(-5) scale(1.1)"><ellipse cx="0" cy="0" rx="20" ry="26"/><ellipse cx="-22" cy="-20" rx="10" ry="12"/><ellipse cx="-8" cy="-30" rx="10" ry="12"/><ellipse cx="8" cy="-30" rx="10" ry="12"/><ellipse cx="22" cy="-20" rx="10" ry="12"/></g>
+      <g transform="translate(160,520) rotate(10) scale(.75)"><ellipse cx="0" cy="0" rx="20" ry="26"/><ellipse cx="-22" cy="-20" rx="10" ry="12"/><ellipse cx="-8" cy="-30" rx="10" ry="12"/><ellipse cx="8" cy="-30" rx="10" ry="12"/><ellipse cx="22" cy="-20" rx="10" ry="12"/></g>
+      <g transform="translate(440,390) rotate(-30) scale(.55)"><ellipse cx="0" cy="0" rx="20" ry="26"/><ellipse cx="-22" cy="-20" rx="10" ry="12"/><ellipse cx="-8" cy="-30" rx="10" ry="12"/><ellipse cx="8" cy="-30" rx="10" ry="12"/><ellipse cx="22" cy="-20" rx="10" ry="12"/></g>
+      <g transform="translate(780,310) rotate(8) scale(.65)"><ellipse cx="0" cy="0" rx="20" ry="26"/><ellipse cx="-22" cy="-20" rx="10" ry="12"/><ellipse cx="-8" cy="-30" rx="10" ry="12"/><ellipse cx="8" cy="-30" rx="10" ry="12"/><ellipse cx="22" cy="-20" rx="10" ry="12"/></g>
+      <g transform="translate(1300,450) rotate(-18) scale(.9)"><ellipse cx="0" cy="0" rx="20" ry="26"/><ellipse cx="-22" cy="-20" rx="10" ry="12"/><ellipse cx="-8" cy="-30" rx="10" ry="12"/><ellipse cx="8" cy="-30" rx="10" ry="12"/><ellipse cx="22" cy="-20" rx="10" ry="12"/></g>
+    </g>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">🐾 Pretoria's Favourite Pet Stores</div>
+    <h1 class="hero-h1">
+      Where happy<br>pets <em>come home.</em>
+    </h1>
+    <p class="hero-sub">
+      Premium pet food, accessories, toys, and grooming across 5 convenient locations in Pretoria. Because your pet deserves the very best.
+    </p>
+    <div class="hero-actions">
+      <a href="#stores" class="btn-primary">Find Your Nearest Store</a>
+      <a href="#services" class="btn-ghost">Explore Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">5</div>
+        <div class="stat-label">Locations</div>
+      </div>
+      <div>
+        <div class="stat-num">100+</div>
+        <div class="stat-label">Brands</div>
+      </div>
+      <div>
+        <div class="stat-num">🐕 🐈</div>
+        <div class="stat-label">All Pets Welcome</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Banner image faded on the right -->
+  <img src="images/Banner.png" class="hero-img" alt="The Pet House banner">
+</section>
+
+<!-- ─── MARQUEE ─── -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item"><span class="marquee-dot"></span>Moreleta Park</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Magalieskruin</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Faerie Glen</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Villieria</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Waverley</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Premium Pet Food</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Toys &amp; Accessories</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Grooming Products</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Raw Food</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Treats &amp; Supplements</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item"><span class="marquee-dot"></span>Moreleta Park</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Magalieskruin</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Faerie Glen</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Villieria</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Waverley</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Premium Pet Food</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Toys &amp; Accessories</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Grooming Products</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Raw Food</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Treats &amp; Supplements</span>
+  </div>
+</div>
+
+<!-- ─── SERVICES ─── -->
+<section class="section" id="services">
+  <div class="fade-up">
+    <span class="section-tag">What We Offer</span>
+    <h2 class="section-title">Everything your pet needs,<br>all in one place.</h2>
+    <p class="section-sub">From premium nutrition to fun accessories — we stock a wide range of products for dogs, cats, and more.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-icon">🍖</div>
+      <div class="service-name">Dog Food</div>
+      <div class="service-desc">Dry, wet, and raw food for all breeds and life stages — from puppies to seniors.</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🐟</div>
+      <div class="service-name">Cat Food</div>
+      <div class="service-desc">Balanced nutrition for kittens to seniors — wet, dry, and raw options available.</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🛁</div>
+      <div class="service-name">Grooming</div>
+      <div class="service-desc">Shampoos, brushes, clippers, and everything to keep your pet looking and feeling great.</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🎾</div>
+      <div class="service-name">Toys &amp; Play</div>
+      <div class="service-desc">Enrichment toys, chews, and interactive gear to keep pets stimulated and happy.</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🏠</div>
+      <div class="service-name">Accessories</div>
+      <div class="service-desc">Collars, leashes, beds, carriers, and everything your pet needs for daily life.</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🍬</div>
+      <div class="service-name">Treats</div>
+      <div class="service-desc">Healthy snacks and training rewards for dogs and cats of all ages and sizes.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BRANDS ─── -->
+<section class="section section-alt" id="brands">
+  <div class="fade-up">
+    <span class="section-tag">Our Brands</span>
+    <h2 class="section-title">Trusted brands,<br>quality you can count on.</h2>
+    <p class="section-sub">We stock a carefully curated selection of the finest pet nutrition brands available in South Africa.</p>
+  </div>
+
+  <div class="brands-grid fade-up">
+    <div class="brand-card">
+      <div class="brand-emoji">👑</div>
+      <div class="brand-name">Royal Canin</div>
+      <div class="brand-tag">Breed-specific nutrition</div>
+    </div>
+    <div class="brand-card">
+      <div class="brand-emoji">🦴</div>
+      <div class="brand-name">DoggoBoné</div>
+      <div class="brand-tag">Active Raw Food</div>
+    </div>
+    <div class="brand-card">
+      <div class="brand-emoji">⭐</div>
+      <div class="brand-name">Hill's Science</div>
+      <div class="brand-tag">Veterinary nutrition</div>
+    </div>
+    <div class="brand-card">
+      <div class="brand-emoji">🌿</div>
+      <div class="brand-name">Eukanuba</div>
+      <div class="brand-tag">Performance nutrition</div>
+    </div>
+    <div class="brand-card">
+      <div class="brand-emoji">💎</div>
+      <div class="brand-name">Acana</div>
+      <div class="brand-tag">Biologically appropriate</div>
+    </div>
+    <div class="brand-card">
+      <div class="brand-emoji">🐾</div>
+      <div class="brand-name">&amp; Many More</div>
+      <div class="brand-tag">Visit your nearest store</div>
+    </div>
+  </div>
+
+  <!-- In-store ad callout -->
+  <div class="callout-banner fade-up">
+    <div>
+      <div style="color:rgba(255,255,255,.7);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;">Now In Store</div>
+      <div style="font-family:var(--ff-display);font-size:28px;font-weight:900;color:white;margin-bottom:6px;">DoggoBoné Active Raw Food</div>
+      <div style="font-size:14px;color:rgba(255,255,255,.82);">Grain-free · Not heat processed · Includes bone &amp; organ meat · Vegetables &amp; Fruit</div>
+    </div>
+    <a href="#stores" class="btn-white">Find In Store →</a>
+  </div>
+
+  <!-- Ad images -->
+  <div class="ads-grid fade-up" style="margin-top: 32px;">
+    <div class="ad-img">
+      <img src="images/ad-doggobone.jpg" alt="DoggoBoné Active Raw Food – In Store Now at The Pet House Moreleta">
+    </div>
+    <div class="ad-img">
+      <img src="images/ad-royalcanin.jpg" alt="Royal Canin Cocker Adult – Available at The Pet House Pretoria">
+    </div>
+  </div>
+</section>
+
+<!-- ─── WHY CHOOSE US ─── -->
+<section class="section section-dark" id="about">
+  <div class="fade-up">
+    <span class="section-tag">Why The Pet House?</span>
+    <h2 class="section-title">Community-first pet care,<br>since day one.</h2>
+    <p class="section-sub">We're more than a pet shop — we're your neighbourhood pet care partner. Knowledgeable, passionate, and always ready to help.</p>
+  </div>
+  <div class="why-grid fade-up">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div class="why-title">Community Stores</div>
+      <div class="why-desc">Conveniently located across Pretoria — 5 branches mean we're never far from you or your pets.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div class="why-title">Expert Advice</div>
+      <div class="why-desc">Our staff are passionate animal lovers. We'll guide you to the right products for your specific pet's needs.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div class="why-title">Quality Guaranteed</div>
+      <div class="why-desc">We only stock brands we trust. From raw food to premium kibble — everything meets our high standards.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div class="why-title">Happy, Healthy Pets</div>
+      <div class="why-desc">Your pet's wellbeing is our mission. We stock products that genuinely improve the lives of the animals you love.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STORES ─── -->
+<section class="section" id="stores">
+  <div class="fade-up">
+    <span class="section-tag">Find Us</span>
+    <h2 class="section-title">5 stores across Pretoria,<br>one near you.</h2>
+    <p class="section-sub">Visit any of our branches for the full Pet House experience — friendly staff, quality products, and happy pets.</p>
+  </div>
+
+  <div class="stores-grid fade-up">
+    <div class="store-card">
+      <div class="store-header">
+        <div><div class="store-branch">Branch 01</div><div class="store-name">Moreleta Park</div></div>
+        <div class="store-pin">📍</div>
+      </div>
+      <div class="store-body">
+        <div class="store-address">Shop 11, Olivewood Centre<br>Cnr Wekker Road &amp; De Villebois Mareuil Dr<br>Moreleta Park, Pretoria</div>
+        <a href="tel:0679257770" class="store-phone">📞 067 925 7770</a>
+        <div class="store-hours">🟢 Open Mon – Sat</div>
+      </div>
+      <a href="https://maps.google.com/?q=Olivewood+Centre+Wekker+Road+Moreleta+Park+Pretoria" target="_blank" class="store-dir">Get Directions →</a>
+    </div>
+
+    <div class="store-card">
+      <div class="store-header">
+        <div><div class="store-branch">Branch 02</div><div class="store-name">Magalieskruin</div></div>
+        <div class="store-pin">📍</div>
+      </div>
+      <div class="store-body">
+        <div class="store-address">Shop 27, Magalieskruin Shopping Centre<br>390 Braam Pretorius St<br>Magalieskruin, Pretoria</div>
+        <a href="tel:0679257770" class="store-phone">📞 067 925 7770</a>
+        <div class="store-hours">🟢 Open Mon – Sat</div>
+      </div>
+      <a href="https://maps.google.com/?q=Magalieskruin+Shopping+Centre+390+Braam+Pretorius+Pretoria" target="_blank" class="store-dir">Get Directions →</a>
+    </div>
+
+    <div class="store-card">
+      <div class="store-header">
+        <div><div class="store-branch">Branch 03</div><div class="store-name">Faerie Glen</div></div>
+        <div class="store-pin">📍</div>
+      </div>
+      <div class="store-body">
+        <div class="store-address">Shop 20, Faeriedale Centre<br>687 Cliffendale Dr<br>Faerie Glen, Pretoria</div>
+        <a href="tel:0679257770" class="store-phone">📞 067 925 7770</a>
+        <div class="store-hours">🟢 Open Mon – Sat</div>
+      </div>
+      <a href="https://maps.google.com/?q=Faeriedale+Centre+687+Cliffendale+Drive+Faerie+Glen+Pretoria" target="_blank" class="store-dir">Get Directions →</a>
+    </div>
+
+    <div class="store-card">
+      <div class="store-header">
+        <div><div class="store-branch">Branch 04</div><div class="store-name">Villieria</div></div>
+        <div class="store-pin">📍</div>
+      </div>
+      <div class="store-body">
+        <div class="store-address">598 24th Ave, Cnr Ben Swart St<br>Villieria<br>Pretoria</div>
+        <a href="tel:0679257770" class="store-phone">📞 067 925 7770</a>
+        <div class="store-hours">🟢 Open Mon – Sat</div>
+      </div>
+      <a href="https://maps.google.com/?q=598+24th+Avenue+Villieria+Pretoria" target="_blank" class="store-dir">Get Directions →</a>
+    </div>
+
+    <div class="store-card">
+      <div class="store-header">
+        <div><div class="store-branch">Branch 05</div><div class="store-name">Waverley</div></div>
+        <div class="store-pin">📍</div>
+      </div>
+      <div class="store-body">
+        <div class="store-address">Waverley<br>Pretoria<br>&nbsp;</div>
+        <a href="tel:0679257770" class="store-phone">📞 067 925 7770</a>
+        <div class="store-hours">🟢 Open Mon – Sat</div>
+      </div>
+      <a href="https://maps.google.com/?q=The+Pet+House+Waverley+Pretoria" target="_blank" class="store-dir">Get Directions →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section class="section section-alt" id="contact">
+  <div class="fade-up" style="margin-bottom:44px;">
+    <span class="section-tag">Get In Touch</span>
+    <h2 class="section-title">We'd love to hear from you.</h2>
+    <p class="section-sub">Have a question about a product or need advice for your pet? Drop us a message.</p>
+  </div>
+
+  <div class="contact-wrap fade-up">
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-field">
+          <label>Your Name</label>
+          <input type="text" placeholder="e.g. Jane Smith">
+        </div>
+        <div class="form-field">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="e.g. 082 123 4567">
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Email Address</label>
+        <input type="email" placeholder="jane@example.com">
+      </div>
+      <div class="form-field">
+        <label>Nearest Store</label>
+        <select>
+          <option value="">Select a branch...</option>
+          <option>Moreleta Park</option>
+          <option>Magalieskruin</option>
+          <option>Faerie Glen</option>
+          <option>Villieria</option>
+          <option>Waverley</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Your Message</label>
+        <textarea placeholder="Ask us anything about our products, your pet, or our stores..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="handleSubmit(this)">Send Message 🐾</button>
+    </div>
+
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value"><a href="tel:0679257770" style="color:inherit;text-decoration:none;">067 925 7770</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">5 Locations</div>
+          <div class="contact-value">Moreleta Park · Magalieskruin<br>Faerie Glen · Villieria · Waverley</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Store Hours</div>
+          <div class="contact-value">Mon – Fri: 9:00 AM – 5:30 PM<br>Saturday: 8:30 AM – 4:00 PM<br>Sunday: 9:00 AM – 2:00 PM</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-label">Follow Us</div>
+          <div class="contact-value">Stay up to date with new products,<br>promotions and store news.</div>
+          <div class="social-links">
+            <a href="https://www.facebook.com/thepethousemoreleta/" target="_blank" rel="noopener" class="social-btn" title="Facebook – Moreleta">
+              <svg width="20" height="20" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="#1877F2"/></svg>
+            </a>
+            <a href="https://www.facebook.com/ThePetHouseSouthAfrica/" target="_blank" rel="noopener" class="social-btn" title="Facebook – South Africa">
+              <svg width="20" height="20" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="#1877F2"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-text">
+        <div class="the">The</div>
+        <div class="name">Pet House</div>
+      </div>
+      <p>Pretoria's community pet stores, committed to happy, healthy pets. Premium food, accessories, grooming, and toys across 5 convenient locations.</p>
+      <div style="margin-top:20px;display:flex;gap:12px;">
+        <a href="https://www.facebook.com/thepethousemoreleta/" target="_blank" style="color:rgba(255,255,255,.6);font-size:13px;text-decoration:none;font-weight:700;">Facebook – Moreleta →</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-heading">Our Stores</div>
+      <ul class="footer-links">
+        <li><a href="#stores">Moreleta Park</a></li>
+        <li><a href="#stores">Magalieskruin</a></li>
+        <li><a href="#stores">Faerie Glen</a></li>
+        <li><a href="#stores">Villieria</a></li>
+        <li><a href="#stores">Waverley</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-heading">Products</div>
+      <ul class="footer-links">
+        <li><a href="#services">Dog Food</a></li>
+        <li><a href="#services">Cat Food</a></li>
+        <li><a href="#services">Grooming</a></li>
+        <li><a href="#services">Toys &amp; Accessories</a></li>
+        <li><a href="#services">Treats</a></li>
+        <li><a href="#brands">Raw Food</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-heading">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:0679257770">067 925 7770</a></li>
+        <li><a href="#contact">Send a Message</a></li>
+        <li><a href="https://www.facebook.com/thepethousemoreleta/" target="_blank">Facebook</a></li>
+      </ul>
+      <div style="margin-top:24px;">
+        <div class="footer-heading">Store Hours</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.5);line-height:1.9;">
+          Mon – Fri: 9:00 – 17:30<br>
+          Saturday: 8:30 – 16:00<br>
+          Sunday: 9:00 – 14:00
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 The Pet House. All rights reserved. | Pretoria, South Africa</div>
+    <div class="footer-copy">Site by <a href="https://baloyi.netlify.app/" target="_blank" style="color:rgba(255,255,255,.6);text-decoration:underline;">Bee_shotss</a></div>
+ <div class="footer-copy">Made with 🐾 for pet lovers everywhere.</div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Smooth anchor scroll (offset for sticky nav)
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (el) {
+        e.preventDefault();
+        const top = el.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Scroll-reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+  // Nav active link highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    const y = window.pageYOffset + 90;
+    sections.forEach(sec => {
+      if (y >= sec.offsetTop && y < sec.offsetTop + sec.offsetHeight) {
+        navLinks.forEach(l => {
+          l.style.color = '';
+          if (l.getAttribute('href') === `#${sec.id}`) l.style.color = 'var(--orange)';
+        });
+      }
+    });
+  }, { passive: true });
+
+  // Contact form feedback
+  function handleSubmit(btn) {
+    const orig = btn.textContent;
+    btn.textContent = '✅ Message Sent! We\'ll be in touch soon.';
+    btn.style.background = '#3D7A52';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.style.background = '';
+      btn.disabled = false;
+    }, 4000);
+  }
+</script>
+</body>
+</html>
